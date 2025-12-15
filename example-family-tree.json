@@ -1,0 +1,136 @@
+{
+  "description": "Family Tree System - Demonstrates bidirectional relations and automatic trait inference",
+  "objects": [
+    {
+      "id": "hasChild",
+      "traits": ["Attribute"],
+      "attributes": {
+        "bidirectional": { "type": "ref", "target": "hasParent" },
+        "typeConstraint": { "type": "ref", "target": "Person" }
+      }
+    },
+    {
+      "id": "hasParent",
+      "traits": ["Attribute"],
+      "attributes": {
+        "bidirectional": { "type": "ref", "target": "hasChild" },
+        "typeConstraint": { "type": "ref", "target": "Person" }
+      }
+    },
+    {
+      "id": "hasSibling",
+      "traits": ["Attribute"],
+      "attributes": {
+        "bidirectional": { "type": "ref", "target": "hasSibling" },
+        "typeConstraint": { "type": "ref", "target": "Person" }
+      }
+    },
+    {
+      "id": "humanName",
+      "traits": ["Attribute"],
+      "attributes": {
+        "primitiveType": { "type": "primitive", "value": "string" }
+      }
+    },
+    {
+      "id": "Person",
+      "traits": ["Trait"],
+      "attributes": {}
+    },
+    {
+      "id": "Uncle",
+      "traits": ["Trait"],
+      "attributes": {}
+    },
+    {
+      "id": "Aunt",
+      "traits": ["Trait"],
+      "attributes": {}
+    },
+    {
+      "id": "Parent",
+      "traits": ["Trait"],
+      "attributes": {}
+    },
+    {
+      "id": "alice",
+      "traits": ["Person"],
+      "attributes": {
+        "humanName": { "type": "primitive", "value": "Alice" }
+      }
+    },
+    {
+      "id": "bob",
+      "traits": ["Person"],
+      "attributes": {
+        "humanName": { "type": "primitive", "value": "Bob" }
+      }
+    },
+    {
+      "id": "charlie",
+      "traits": ["Person"],
+      "attributes": {
+        "humanName": { "type": "primitive", "value": "Charlie" },
+        "hasParent": {
+          "type": "collection",
+          "items": ["alice", "bob"]
+        }
+      }
+    },
+    {
+      "id": "diana",
+      "traits": ["Person"],
+      "attributes": {
+        "humanName": { "type": "primitive", "value": "Diana" },
+        "hasParent": {
+          "type": "collection",
+          "items": ["alice", "bob"]
+        }
+      }
+    },
+    {
+      "id": "eve",
+      "traits": ["Person"],
+      "attributes": {
+        "humanName": { "type": "primitive", "value": "Eve" },
+        "hasSibling": { "type": "ref", "target": "bob" }
+      }
+    },
+    {
+      "id": "frank",
+      "traits": ["Person"],
+      "attributes": {
+        "humanName": { "type": "primitive", "value": "Frank" },
+        "hasParent": { "type": "ref", "target": "eve" }
+      }
+    }
+  ],
+  "predicates": [
+    {
+      "comment": "Anyone with humanName attribute gets Person trait automatically",
+      "condition": { "type": "hasAttribute", "attribute": "humanName" },
+      "trait": "Person"
+    },
+    {
+      "comment": "Anyone with children is a Parent",
+      "condition": { "type": "hasAttribute", "attribute": "hasChild" },
+      "trait": "Parent"
+    },
+    {
+      "comment": "Uncle: has a sibling who has children",
+      "condition": {
+        "type": "and",
+        "conditions": [
+          { "type": "hasAttribute", "attribute": "hasSibling" },
+          {
+            "type": "attributePath",
+            "path": ["hasSibling", "hasChild"],
+            "check": "exists"
+          }
+        ]
+      },
+      "trait": "Uncle"
+    }
+  ],
+  "lazyTraits": ["Uncle", "Aunt"]
+}

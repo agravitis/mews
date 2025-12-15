@@ -1,0 +1,146 @@
+{
+  "description": "Physics/Units System - Demonstrates formulas, path traversal, and dimensional analysis",
+  "objects": [
+    {
+      "id": "value",
+      "traits": ["Attribute"],
+      "attributes": {
+        "primitiveType": { "type": "primitive", "value": "number" }
+      }
+    },
+    {
+      "id": "unit",
+      "traits": ["Attribute"],
+      "attributes": {
+        "typeConstraint": { "type": "ref", "target": "Unit" }
+      }
+    },
+    {
+      "id": "dimension",
+      "traits": ["Attribute"],
+      "attributes": {
+        "typeConstraint": { "type": "ref", "target": "Dimension" }
+      }
+    },
+    {
+      "id": "baseValue",
+      "traits": ["Attribute"],
+      "attributes": {
+        "primitiveType": { "type": "primitive", "value": "number" },
+        "comment": "Conversion factor to base unit"
+      }
+    },
+    {
+      "id": "Quantity",
+      "traits": ["Trait"],
+      "attributes": {}
+    },
+    {
+      "id": "Unit",
+      "traits": ["Trait"],
+      "attributes": {}
+    },
+    {
+      "id": "Dimension",
+      "traits": ["Trait"],
+      "attributes": {}
+    },
+    {
+      "id": "Length",
+      "traits": ["Dimension"],
+      "attributes": {}
+    },
+    {
+      "id": "Mass",
+      "traits": ["Dimension"],
+      "attributes": {}
+    },
+    {
+      "id": "Time",
+      "traits": ["Dimension"],
+      "attributes": {}
+    },
+    {
+      "id": "meter",
+      "traits": ["Unit"],
+      "attributes": {
+        "dimension": { "type": "ref", "target": "Length" },
+        "baseValue": { "type": "primitive", "value": 1 }
+      }
+    },
+    {
+      "id": "kilometer",
+      "traits": ["Unit"],
+      "attributes": {
+        "dimension": { "type": "ref", "target": "Length" },
+        "baseValue": { "type": "primitive", "value": 1000 }
+      }
+    },
+    {
+      "id": "kilogram",
+      "traits": ["Unit"],
+      "attributes": {
+        "dimension": { "type": "ref", "target": "Mass" },
+        "baseValue": { "type": "primitive", "value": 1 }
+      }
+    },
+    {
+      "id": "distance1",
+      "traits": ["Quantity"],
+      "attributes": {
+        "value": { "type": "primitive", "value": 5 },
+        "unit": { "type": "ref", "target": "kilometer" }
+      }
+    },
+    {
+      "id": "distance2",
+      "traits": ["Quantity"],
+      "attributes": {
+        "value": { "type": "primitive", "value": 3000 },
+        "unit": { "type": "ref", "target": "meter" }
+      }
+    },
+    {
+      "id": "totalDistance",
+      "traits": ["Quantity"],
+      "attributes": {
+        "unit": { "type": "ref", "target": "meter" },
+        "comment": "Computed as distance1 + distance2, converted to base units",
+        "value": {
+          "type": "computed",
+          "operation": "sum",
+          "operands": [
+            {
+              "comment": "distance1 in base units (meters)",
+              "type": "computed",
+              "operation": "product",
+              "operands": [
+                { "type": "path", "start": "distance1", "steps": ["value"] },
+                { "type": "path", "start": "distance1", "steps": ["unit", "baseValue"] }
+              ]
+            },
+            {
+              "comment": "distance2 in base units (meters)",
+              "type": "computed",
+              "operation": "product",
+              "operands": [
+                { "type": "path", "start": "distance2", "steps": ["value"] },
+                { "type": "path", "start": "distance2", "steps": ["unit", "baseValue"] }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mass",
+      "traits": ["Quantity"],
+      "attributes": {
+        "value": { "type": "primitive", "value": 10 },
+        "unit": { "type": "ref", "target": "kilogram" }
+      }
+    }
+  ],
+  "predicates": [],
+  "lazyTraits": []
+}
